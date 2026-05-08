@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Campaign Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📊 Election Campaign Dashboard</h1>
+                <p>Facebook Campaign Analytics & Management</p>
+            </div>
+        </header>
+
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-tab="dashboard">📈 Dashboard</a></li>
+                <li><a href="#" class="nav-link" data-tab="posts">📝 Posts</a></li>
+                <li><a href="#" class="nav-link" data-tab="analytics">📊 Analytics</a></li>
+                <li><a href="#" class="nav-link" data-tab="budget">💰 Budget</a></li>
+                <li><a href="#" class="nav-link" data-tab="settings">⚙️ Settings</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <h2>Campaign Overview</h2>
+                
+                <!-- Key Metrics -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">👥</div>
+                        <div class="metric-content">
+                            <h3>Total Reach</h3>
+                            <p class="metric-value">45,230</p>
+                            <span class="metric-change">↑ 12% from last week</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">❤️</div>
+                        <div class="metric-content">
+                            <h3>Engagement</h3>
+                            <p class="metric-value">8,450</p>
+                            <span class="metric-change">↑ 23% from last week</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">💬</div>
+                        <div class="metric-content">
+                            <h3>Comments</h3>
+                            <p class="metric-value">1,230</p>
+                            <span class="metric-change">↑ 15% from last week</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">📱</div>
+                        <div class="metric-content">
+                            <h3>Shares</h3>
+                            <p class="metric-value">2,890</p>
+                            <span class="metric-change">↑ 8% from last week</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h3>Recent Posts</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-status success">✓</div>
+                            <div class="activity-details">
+                                <p class="activity-title">Campaign Launch Post</p>
+                                <p class="activity-time">2 hours ago • 5,230 reach</p>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-status success">✓</div>
+                            <div class="activity-details">
+                                <p class="activity-title">Community Engagement Post</p>
+                                <p class="activity-time">5 hours ago • 3,120 reach</p>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-status success">✓</div>
+                            <div class="activity-details">
+                                <p class="activity-title">Policy Update Announcement</p>
+                                <p class="activity-time">1 day ago • 8,900 reach</p>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-status pending">⏳</div>
+                            <div class="activity-details">
+                                <p class="activity-title">Scheduled Post Tomorrow</p>
+                                <p class="activity-time">Scheduled for 10:00 AM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Posts Tab -->
+            <section id="posts" class="tab-content">
+                <h2>Manage Posts</h2>
+                <div class="posts-section">
+                    <button class="btn btn-primary" id="create-post-btn">+ Create New Post</button>
+                    
+                    <div id="post-form" class="post-form hidden">
+                        <input type="text" id="post-title" placeholder="Post Title" />
+                        <textarea id="post-content" placeholder="Post Content"></textarea>
+                        <input type="datetime-local" id="post-schedule" />
+                        <div class="form-buttons">
+                            <button class="btn btn-success" id="publish-btn">Publish</button>
+                            <button class="btn btn-cancel" id="cancel-btn">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div id="posts-list" class="posts-list">
+                        <p>No posts yet. Create your first post!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Tab -->
+            <section id="analytics" class="tab-content">
+                <h2>Campaign Analytics</h2>
+                <div class="analytics-grid">
+                    <div class="chart-container">
+                        <h3>Reach Over Time</h3>
+                        <canvas id="reach-chart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Engagement Breakdown</h3>
+                        <div class="engagement-stats">
+                            <div class="stat">
+                                <span>Likes:</span>
+                                <strong>4,230</strong>
+                            </div>
+                            <div class="stat">
+                                <span>Comments:</span>
+                                <strong>1,230</strong>
+                            </div>
+                            <div class="stat">
+                                <span>Shares:</span>
+                                <strong>890</strong>
+                            </div>
+                            <div class="stat">
+                                <span>Saves:</span>
+                                <strong>2,100</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Budget Tab -->
+            <section id="budget" class="tab-content">
+                <h2>Campaign Budget</h2>
+                <div class="budget-section">
+                    <div class="budget-card">
+                        <h3>Total Budget</h3>
+                        <p class="budget-amount">₹50,000</p>
+                    </div>
+                    <div class="budget-card">
+                        <h3>Spent</h3>
+                        <p class="budget-amount spent">₹28,500</p>
+                    </div>
+                    <div class="budget-card">
+                        <h3>Remaining</h3>
+                        <p class="budget-amount remaining">₹21,500</p>
+                    </div>
+
+                    <div class="budget-progress">
+                        <h3>Budget Usage</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 57%"></div>
+                        </div>
+                        <p class="progress-text">57% of budget used</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Tab -->
+            <section id="settings" class="tab-content">
+                <h2>Settings</h2>
+                <div class="settings-section">
+                    <div class="setting-item">
+                        <label for="campaign-name">Campaign Name</label>
+                        <input type="text" id="campaign-name" value="Election Campaign 2026" />
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="campaign-region">Target Region</label>
+                        <input type="text" id="campaign-region" value="Nadaun, Himachal Pradesh" />
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="contact-email">Contact Email</label>
+                        <input type="email" id="contact-email" value="campaign@example.com" />
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="notifications">Enable Notifications</label>
+                        <input type="checkbox" id="notifications" checked />
+                    </div>
+
+                    <button class="btn btn-success" id="save-settings-btn">Save Settings</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
